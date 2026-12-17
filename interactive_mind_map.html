@@ -1,0 +1,1377 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ใต้เงามูลนิธิ บุ๋ม ปนัดดา (องค์กรทำดี) — Deep Mind Map</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Noto+Sans+Thai:wght@300;400;500;600;700&family=Prompt:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+  <style>
+    :root {
+      --bg-dark: #090d16;
+      --bg-surface: #111827;
+      --bg-card: #161f32;
+      --border-subtle: rgba(148, 163, 184, 0.16);
+      --text-main: #f1f5f9;
+      --text-muted: #94a3b8;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      background-color: var(--bg-dark);
+      color: var(--text-main);
+      font-family: 'Noto Sans Thai', 'Prompt', sans-serif;
+    }
+
+    h1, h2, h3, .font-heading {
+      font-family: 'Prompt', 'Noto Sans Thai', sans-serif;
+    }
+
+    /* Investigative dot-grid canvas background */
+    #viewport {
+      background-color: #090d16;
+      background-image:
+        radial-gradient(circle at 50% 50%, rgba(30, 41, 59, 0.45) 0%, rgba(9, 13, 22, 0.96) 72%),
+        radial-gradient(rgba(148, 163, 184, 0.12) 1px, transparent 1px);
+      background-size: 100% 100%, 28px 28px;
+      cursor: grab;
+      touch-action: none;
+    }
+
+    #viewport.grabbing {
+      cursor: grabbing;
+    }
+
+    #world {
+      position: absolute;
+      top: 0;
+      left: 0;
+      transform-origin: 0 0;
+      will-change: transform;
+    }
+
+    /* SVG edges */
+    .edge-path {
+      fill: none;
+      stroke-linecap: round;
+      transition: opacity 0.25s ease, stroke-width 0.25s ease;
+    }
+
+    .cross-link-path {
+      fill: none;
+      stroke-dasharray: 6 6;
+      stroke-linecap: round;
+      animation: dashFlow 22s linear infinite;
+      transition: opacity 0.25s ease;
+    }
+
+    @keyframes dashFlow {
+      from { stroke-dashoffset: 240; }
+      to { stroke-dashoffset: 0; }
+    }
+
+    /* Nodes */
+    .mind-node {
+      position: absolute;
+      transform: translate(-50%, -50%);
+      transition: opacity 0.25s ease, box-shadow 0.2s ease, transform 0.2s ease, border-color 0.2s ease;
+      cursor: pointer;
+      user-select: none;
+      z-index: 10;
+    }
+
+    .mind-node:hover {
+      z-index: 25;
+      transform: translate(-50%, -50%) scale(1.03);
+    }
+
+    .mind-node.selected {
+      z-index: 30;
+      box-shadow: 0 0 0 2px #ffffff, 0 12px 36px rgba(0, 0, 0, 0.65);
+    }
+
+    .mind-node.dimmed {
+      opacity: 0.15;
+      pointer-events: none;
+    }
+
+    .mind-node.search-match {
+      z-index: 28;
+      box-shadow: 0 0 0 2px #facc15, 0 0 24px rgba(250, 204, 21, 0.5);
+    }
+
+    .expand-badge {
+      position: absolute;
+      width: 22px;
+      height: 22px;
+      border-radius: 9999px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 13px;
+      font-weight: 700;
+      line-height: 1;
+      border: 1.5px solid rgba(255, 255, 255, 0.4);
+      background: #0f172a;
+      color: #f8fafc;
+      transition: transform 0.18s ease, background-color 0.18s ease;
+    }
+
+    .expand-badge:hover {
+      transform: scale(1.16);
+      background: #1e293b;
+    }
+
+    /* Subtle scrollbar */
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: transparent;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: rgba(148, 163, 184, 0.25);
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: rgba(148, 163, 184, 0.45);
+    }
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+  </style>
+</head>
+<body class="flex flex-col h-screen w-screen overflow-hidden select-none">
+
+  <!-- Top Header / Control Bar -->
+  <header class="z-40 flex flex-col gap-2 px-3 py-2.5 sm:px-5 sm:py-3 bg-slate-950/90 backdrop-blur-md border-b border-slate-800/80 shadow-lg">
+    <div class="flex flex-wrap items-center justify-between gap-2">
+      <!-- Title -->
+      <div class="flex items-center gap-2.5 min-w-0">
+        <div class="w-8 h-8 sm:w-9 sm:h-9 rounded-xl bg-gradient-to-br from-rose-500/20 to-amber-500/20 border border-rose-500/40 flex items-center justify-center shrink-0">
+          <svg class="w-4 h-4 sm:w-5 sm:h-5 text-rose-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="12" cy="12" r="3" />
+            <path d="M12 2v4m0 12v4M2 12h4m12 0h4M4.93 4.93l2.83 2.83m8.48 8.48 2.83 2.83M19.07 4.93l-2.83 2.83M7.76 16.24l-2.83 2.83" />
+          </svg>
+        </div>
+        <div class="min-w-0">
+          <h1 class="font-heading text-sm sm:text-base font-bold text-slate-100 truncate">
+            ใต้เงามูลนิธิ บุ๋ม ปนัดดา (องค์กรทำดี)
+          </h1>
+          <p class="text-[11px] sm:text-xs text-slate-400 truncate">
+            อัปเดตสรุปข่าว พ.ย. 2569 • แยกข้อเท็จจริง การสอบสวน ข้อกล่าวหา และข่าวลือชัดเจน
+          </p>
+        </div>
+      </div>
+
+      <!-- Search + Actions -->
+      <div class="flex items-center gap-2 flex-wrap sm:flex-nowrap w-full sm:w-auto">
+        <div class="relative flex-1 sm:w-56 md:w-64">
+          <svg class="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="11" cy="11" r="8" />
+            <path d="m21 21-4.3-4.3" />
+          </svg>
+          <input
+            id="searchInput"
+            type="text"
+            placeholder="ค้นหา เช่น 815 ล้าน, 527 ล้าน, หมายจับ, ลาว..."
+            class="w-full pl-9 pr-8 py-1.5 rounded-xl bg-slate-900/90 border border-slate-700/80 text-xs sm:text-sm text-slate-100 placeholder-slate-500 focus:outline-none focus:border-sky-400 transition"
+          />
+          <button
+            id="clearSearchBtn"
+            class="hidden absolute right-2 top-1/2 -translate-y-1/2 text-slate-400 hover:text-white text-xs px-1"
+            title="ล้างคำค้นหา"
+          >✕</button>
+        </div>
+
+        <button
+          id="openNewsSummaryBtn"
+          class="px-3 py-1.5 rounded-xl text-xs font-semibold border border-sky-400/50 bg-sky-500/20 text-sky-200 hover:bg-sky-500/30 transition flex items-center gap-1.5 shrink-0 shadow-sm"
+        >
+          <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M4 22h16a2 2 0 0 0 2-2V4a2 2 0 0 0-2-2H8a2 2 0 0 0-2 2v16a2 2 0 0 1-2 2Zm0 0a2 2 0 0 1-2-2v-9c0-1.1.9-2 2-2h2" />
+            <path d="M18 14h-8M15 18h-5M10 6h8v4h-8z" />
+          </svg>
+          <span>สรุปข่าว</span>
+        </button>
+
+        <button
+          id="toggleCrossLinksBtn"
+          class="px-2.5 py-1.5 rounded-xl text-xs font-medium border border-amber-500/50 bg-amber-500/15 text-amber-300 hover:bg-amber-500/25 transition flex items-center gap-1.5 shrink-0"
+          title="แสดง/ซ่อนเส้นเชื่อมโยงข้ามสาขา"
+        >
+          <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71" />
+            <path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71" />
+          </svg>
+          <span class="hidden lg:inline">เชื่อมโยงข้ามสาขา</span>
+          <span id="crossLinkState" class="w-2 h-2 rounded-full bg-amber-400"></span>
+        </button>
+
+        <button
+          id="expandAllBtn"
+          class="px-2.5 py-1.5 rounded-xl text-xs font-medium border border-slate-700 bg-slate-800/80 text-slate-200 hover:bg-slate-700 transition shrink-0"
+        >
+          ขยายทั้งหมด
+        </button>
+
+        <button
+          id="collapseDefaultBtn"
+          class="px-2.5 py-1.5 rounded-xl text-xs font-medium border border-slate-700 bg-slate-800/80 text-slate-200 hover:bg-slate-700 transition shrink-0"
+        >
+          ย่อค่าเริ่มต้น
+        </button>
+      </div>
+    </div>
+
+    <!-- Filter Bars: Branch + Verification Level -->
+    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-1.5">
+      <div id="filterBar" class="flex items-center gap-1.5 overflow-x-auto pb-0.5 no-scrollbar"></div>
+      <div id="verifyFilterBar" class="flex items-center gap-1.5 overflow-x-auto pb-0.5 no-scrollbar shrink-0"></div>
+    </div>
+  </header>
+
+  <!-- Main Workspace -->
+  <div class="relative flex-1 flex overflow-hidden">
+    <!-- Interactive Canvas Viewport -->
+    <div id="viewport" class="relative flex-1 h-full overflow-hidden">
+      <div id="world">
+        <svg id="edgesSvg" class="overflow-visible pointer-events-none" width="4400" height="4400" style="position:absolute; left:-2200px; top:-2200px;">
+          <defs>
+            <marker id="arrowCross" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+              <path d="M 0 1 L 10 5 L 0 9 z" fill="#fbbf24" />
+            </marker>
+          </defs>
+          <g id="crossLinksGroup" transform="translate(2200, 2200)"></g>
+          <g id="edgesGroup" transform="translate(2200, 2200)"></g>
+        </svg>
+        <div id="nodesLayer"></div>
+      </div>
+
+      <!-- Floating Zoom & Navigation Controls -->
+      <div class="absolute bottom-4 left-4 z-30 flex items-center gap-1.5 bg-slate-900/90 backdrop-blur-md p-1.5 rounded-2xl border border-slate-700/80 shadow-xl">
+        <button id="zoomOutBtn" class="w-8 h-8 rounded-xl flex items-center justify-center text-slate-200 hover:bg-slate-700/80 transition font-bold text-base" title="ซูมออก">−</button>
+        <span id="zoomLabel" class="text-xs font-medium text-slate-300 w-12 text-center">100%</span>
+        <button id="zoomInBtn" class="w-8 h-8 rounded-xl flex items-center justify-center text-slate-200 hover:bg-slate-700/80 transition font-bold text-base" title="ซูมเข้า">+</button>
+        <div class="w-px h-5 bg-slate-700 mx-0.5"></div>
+        <button id="resetViewBtn" class="px-2.5 h-8 rounded-xl text-xs font-medium text-sky-300 hover:bg-slate-700/80 transition" title="รีเซ็ตมุมมอง">
+          รีเซ็ตมุมมอง
+        </button>
+      </div>
+
+      <!-- Search Status Toast -->
+      <div id="searchToast" class="hidden absolute top-4 left-1/2 -translate-x-1/2 z-30 px-4 py-1.5 rounded-full bg-slate-900/95 border border-yellow-400/50 text-yellow-200 text-xs shadow-lg"></div>
+    </div>
+
+    <!-- Detail Side Panel (Right on desktop, Bottom sheet on mobile) -->
+    <aside
+      id="detailPanel"
+      class="absolute bottom-0 left-0 right-0 sm:relative sm:w-96 lg:w-[410px] h-[44vh] sm:h-full bg-slate-950/95 backdrop-blur-xl border-t sm:border-t-0 sm:border-l border-slate-800/90 shadow-2xl z-40 flex flex-col transition-transform duration-300"
+    >
+      <div class="flex items-center justify-between px-4 py-3 border-b border-slate-800/80 shrink-0">
+        <div class="flex items-center gap-2 min-w-0">
+          <span id="panelDot" class="w-3 h-3 rounded-full shrink-0 bg-slate-400"></span>
+          <span id="panelCategory" class="text-xs font-semibold text-slate-400 truncate">รายละเอียดเชิงลึก</span>
+        </div>
+        <button id="closePanelBtn" class="sm:hidden p-1 rounded-lg text-slate-400 hover:text-white hover:bg-slate-800" title="ปิดแผงข้อมูล">✕</button>
+      </div>
+
+      <div id="panelBody" class="flex-1 overflow-y-auto p-4 space-y-4">
+        <!-- Populated dynamically -->
+      </div>
+    </aside>
+  </div>
+
+  <!-- Executive News Summary Modal / Drawer -->
+  <div id="newsSummaryModal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-6 bg-slate-950/80 backdrop-blur-sm">
+    <div class="relative w-full max-w-2xl max-h-[88vh] flex flex-col rounded-2xl bg-slate-900 border border-slate-700/80 shadow-2xl overflow-hidden">
+      <!-- Modal Header -->
+      <div class="flex items-center justify-between px-5 py-4 border-b border-slate-800 bg-slate-950/70">
+        <div class="flex items-center gap-2.5">
+          <span class="w-8 h-8 rounded-xl bg-sky-500/20 border border-sky-400/40 flex items-center justify-center text-sky-300">
+            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M4 22h16a2 2 0 0 0 2-2V4a2 2 0 0 0-2-2H8a2 2 0 0 0-2 2v16a2 2 0 0 1-2 2Zm0 0a2 2 0 0 1-2-2v-9c0-1.1.9-2 2-2h2" />
+              <path d="M18 14h-8M15 18h-5M10 6h8v4h-8z" />
+            </svg>
+          </span>
+          <div>
+            <h2 class="font-heading text-base font-bold text-white">สรุปข่าว (News Summary)</h2>
+            <p class="text-[11px] text-slate-400">สรุปผู้บริหาร • มูลนิธิองค์กรทำดี & บุ๋ม ปนัดดา (2557 – พ.ย. 2569)</p>
+          </div>
+        </div>
+        <button id="closeNewsSummaryBtn" class="w-8 h-8 rounded-xl flex items-center justify-center text-slate-400 hover:text-white hover:bg-slate-800 transition">✕</button>
+      </div>
+
+      <!-- Modal Content -->
+      <div class="flex-1 overflow-y-auto p-5 space-y-4 text-sm leading-relaxed text-slate-200">
+        <div class="p-4 rounded-xl bg-slate-950/70 border border-blue-500/30">
+          <h3 class="font-heading text-sm font-bold text-blue-300 mb-1.5">จุดเริ่มต้นและชนวนเหตุ (2557 - ต.ค. 2569)</h3>
+          <p>เริ่มจากกลุ่มจิตอาสาปี 2557 จดทะเบียนมูลนิธิองค์กรทำดี 30 มี.ค. 2565 ต่อมาปลาย ต.ค. 2569 เพจ "ออยศรีและผองเผือก" ตั้งคำถามเรื่องการใช้บัญชีบุคคลรับบริจาคและโอนเงินก่อสร้างคลอง 8 ก่อนมูลนิธิฯ ประกาศหยุดรับบริจาคและให้ บุ๋ม ปนัดดา พักงานประธานชั่วคราว (29 ต.ค. 2569)</p>
+        </div>
+
+        <div class="p-4 rounded-xl bg-slate-950/70 border border-rose-500/30">
+          <h3 class="font-heading text-sm font-bold text-rose-300 mb-1.5">เส้นทางการเงินและหมายจับ (พ.ย. 2569)</h3>
+          <p>ตร.ปอศ. ตรวจสอบเส้นทางเงินจาก 3 บัญชีหลัก ยอดโอนเข้ากว่า 3.2 ล้านครั้ง รวมกว่า 815 ล้านบาท พบข้อสงสัยการโยกเงินใช้ส่วนตัว 527 ล้านบาท ทรัพย์สินบ้าน-ที่ดิน 167 ล้านบาท ศาลอาญาอนุมัติหมายจับ (5 พ.ย. 2569) บุ๋ม ปนัดดา (3 ข้อหาหนัก: ฉ้อโกงประชาชน, ร่วมกันฟอกเงิน, พ.ร.บ.คอมฯ) และ ก๊อต อธิป (ร่วมกันฟอกเงิน) ก่อนคุมตัวฝากขัง อายัดบัญชี 18 บัญชี และ ปปง. เตรียมเฉลี่ยทรัพย์คืนผู้บริจาค (ยื่นคำร้องภายใน 90 วันหลังประกาศ)</p>
+        </div>
+
+        <div class="p-4 rounded-xl bg-slate-950/70 border border-purple-500/30">
+          <h3 class="font-heading text-sm font-bold text-purple-300 mb-1.5">หน่วยงานรัฐและผู้เสียหายเพิ่มเติม</h3>
+          <p>กรมการปกครองแจ้งความ พ.ร.บ.ควบคุมการเรี่ยไร พ.ศ. 2487 รวมถึงการไม่ส่งงบการเงินปี 2567-2568 ขณะที่ดาราและผู้บริจาคหลายรายเข้าแจ้งความ และตำรวจออกหมายเรียกพยาน/ผู้เกี่ยวข้องหลายระลอก (เช่น เหรัญญิก องุ่น, มือทำบัญชี รัชนก, ช่างเอ็ม, ช่างเอ๋, กรรมการมูลนิธิ)</p>
+        </div>
+
+        <div class="p-4 rounded-xl bg-slate-950/70 border border-teal-500/30">
+          <h3 class="font-heading text-sm font-bold text-teal-300 mb-1.5">ทฤษฎีสื่อและผลกระทบสังคม</h3>
+          <p>มีการเปิดเผยข้อสงสัยเรื่องปัญหาครอบครัว ที่ดิน และทฤษฎีหลบหนีไปประเทศลาว (ซึ่งยังเป็นข่าวลือ/ทฤษฎีที่ไม่มีหลักฐานยืนยัน) สะท้อนบทเรียนสำคัญเรื่องความโปร่งใส ธรรมาภิบาลมูลนิธิ และความศรัทธาของผู้บริจาค</p>
+        </div>
+      </div>
+
+      <div class="px-5 py-3 border-t border-slate-800 bg-slate-950/70 flex justify-end">
+        <button id="closeNewsSummaryFooterBtn" class="px-4 py-1.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-xs font-medium text-slate-100 border border-slate-600 transition">
+          ปิดหน้าต่างสรุปข่าว
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    /**
+     * 6 Color-Coded Primary Branches
+     */
+    const BRANCH_META = [
+      { id: 'b1', label: '1. จุดกำเนิดมูลนิธิฯ', color: '#3b82f6' },         // Blue
+      { id: 'b2', label: '2. ชนวนเหตุและการตรวจสอบ', color: '#f59e0b' },   // Amber
+      { id: 'b3', label: '3. เส้นทางเงิน 815 ล้านบาท', color: '#f43f5e' }, // Red/Rose
+      { id: 'b4', label: '4. โครงการคลอง 8', color: '#f97316' },           // Orange
+      { id: 'b5', label: '5. สถานะทางกฎหมายและหมายจับ', color: '#a855f7' },// Purple
+      { id: 'b6', label: '6. ทฤษฎีสื่อและบทเรียนสังคม', color: '#14b8a6' }  // Teal
+    ];
+
+    /**
+     * Verification-level Badges & Filter Metadata
+     */
+    const STATUS_LABELS = {
+      confirmed: { text: 'ข้อเท็จจริง/ทางการ', cls: 'bg-emerald-500/15 text-emerald-300 border-emerald-500/40', dot: '#34d399' },
+      investigation: { text: 'อยู่ระหว่างสอบสวน', cls: 'bg-sky-500/15 text-sky-300 border-sky-500/40', dot: '#38bdf8' },
+      allegation: { text: 'ข้อกล่าวหา', cls: 'bg-amber-500/15 text-amber-300 border-amber-500/40', dot: '#fbbf24' },
+      unconfirmed: { text: 'ข่าวลือ/ทฤษฎี', cls: 'bg-rose-500/15 text-rose-300 border-rose-500/40', dot: '#fb7185' }
+    };
+
+    const RAW_NODES = [
+      // Central Root
+      {
+        id: 'root',
+        parentId: null,
+        branchId: 'root',
+        level: 0,
+        title: 'ใต้เงามูลนิธิ บุ๋ม ปนัดดา',
+        subtitle: 'องค์กรทำดี • จากจิตอาสาสู่คดีอาญา 815 ล้าน',
+        color: '#f8fafc',
+        status: 'confirmed',
+        timestamp: '2557 – พ.ย. 2569',
+        summary: 'แผนภาพเชิงลึกสรุปกรณีมูลนิธิ "องค์กรทำดี" และ บุ๋ม ปนัดดา วงศ์ผู้ดี ครอบคลุมตั้งแต่จุดกำเนิด การตรวจสอบของเพจออยศรีและหน่วยงานรัฐ เส้นทางการเงินกว่า 815 ล้านบาท หมายจับศาลอาญาวันที่ 5 พ.ย. 2569 ไปจนถึงทฤษฎีสื่อและบทเรียนธรรมาภิบาลสังคม',
+        facts: [
+          'ยอดเงินโอนเข้า 3 บัญชีหลัก: กว่า 3.2 ล้านครั้ง รวมกว่า 815 ล้านบาท',
+          'ศาลอาญาอนุมัติหมายจับ: 5 พ.ย. 2569 (บุ๋ม ปนัดดา และ ก๊อต อธิป)',
+          'อายัดบัญชี 18 บัญชี และ ปปง. เตรียมเฉลี่ยทรัพย์คืนผู้บริจาค',
+          'กดปุ่ม "สรุปข่าว" ด้านบนเพื่ออ่านสรุปผู้บริหารแบบครบจบในหน้าเดียว'
+        ],
+        tags: ['องค์กรทำดี', '815 ล้านบาท', 'หมายจับ 5 พ.ย. 69']
+      },
+
+      // ================= BRANCH 1: Origin & Structure (Blue) =================
+      {
+        id: 'b1',
+        parentId: 'root',
+        branchId: 'b1',
+        level: 1,
+        title: 'จุดกำเนิดมูลนิธิฯ',
+        subtitle: 'Origin & Structure',
+        color: '#3b82f6',
+        status: 'confirmed',
+        timestamp: '2557 – 2565',
+        summary: 'เส้นทางการก่อตั้งกลุ่มจิตอาสาในปี 2557 และยกระดับสู่การจดทะเบียนมูลนิธิองค์กรทำดีในปี 2565 โดยอาศัยต้นทุนทางสังคมจากตำแหน่งนางสาวไทยและงานวงการบันเทิง',
+        facts: [
+          'เริ่มกลุ่มจิตอาสาในปี 2557',
+          'จดทะเบียนมูลนิธิองค์กรทำดี 30 มี.ค. 2565',
+          'ใช้บัญชีชื่อบุคคลในการเปิดรับบริจาค'
+        ],
+        tags: ['จุดกำเนิด', 'องค์กรทำดี']
+      },
+      {
+        id: 'b1_1',
+        parentId: 'b1',
+        branchId: 'b1',
+        level: 2,
+        title: 'นางสาวไทยสู่กลุ่มจิตอาสา (2557)',
+        subtitle: 'ภาพลักษณ์นางฟ้าผู้ยากไร้',
+        color: '#3b82f6',
+        status: 'confirmed',
+        timestamp: '2543 – 2557',
+        summary: 'ตำแหน่งนางสาวไทย ปี 2543 และการทำงานในวงการบันเทิงกว่า 20 ปี สร้างความเชื่อมั่นสูง เมื่อเปิดกลุ่มจิตอาสาช่วยเหลือสังคมในปี 2557 จึงมีผู้ร่วมบริจาคจำนวนมาก',
+        facts: ['นางสาวไทย ปี 2543', 'ลงพื้นที่ช่วยเหลือภัยพิบัติและผู้ยากไร้ต่อเนื่อง'],
+        tags: ['นางสาวไทย 2543', 'จิตอาสา']
+      },
+      {
+        id: 'b1_2',
+        parentId: 'b1',
+        branchId: 'b1',
+        level: 2,
+        title: 'จดทะเบียนมูลนิธิ (30 มี.ค. 2565)',
+        subtitle: 'ยกระดับสู่นิติบุคคลอย่างเป็นทางการ',
+        color: '#3b82f6',
+        status: 'confirmed',
+        timestamp: '30 มี.ค. 2565',
+        summary: 'ก่อตั้งมูลนิธิองค์กรทำดีอย่างเป็นทางการภายใต้ข้อบังคับที่กำหนดให้การเบิกจ่ายเงินเกิน 500,000 บาท ต้องผ่านมติคณะกรรมการมูลนิธิ',
+        facts: ['วันที่จดทะเบียน: 30 มีนาคม 2565', 'กฎข้อบังคับ: เบิกเกิน 5 แสนบาทต้องผ่านมติกรรมการ'],
+        tags: ['30 มี.ค. 2565', 'ข้อบังคับ']
+      },
+      {
+        id: 'b1_3',
+        parentId: 'b1',
+        branchId: 'b1',
+        level: 2,
+        title: 'โครงสร้างบัญชีรับบริจาค',
+        subtitle: 'ใช้บัญชีบุคคลเปิดรับเงินสาธารณะ',
+        color: '#3b82f6',
+        status: 'confirmed',
+        timestamp: '2557 – 2569',
+        summary: 'ประเด็นสำคัญที่นำไปสู่การตรวจสอบคือการเปิดรับบริจาคผ่านบัญชีชื่อ "องค์กรทำดี โดย น.ส.ปนัดดา วงศ์ผู้ดี" ซึ่งเป็นบัญชีบุคคล ทำให้ขาดการตรวจสอบจากคณะกรรมการมูลนิธิ',
+        facts: ['บัญชีบุคคลทำให้ผู้มีอำนาจสั่งโอนดำเนินการได้โดยลำพัง'],
+        tags: ['บัญชีบุคคล', 'ขาดการคานอำนาจ']
+      },
+      {
+        id: 'b1_3_a',
+        parentId: 'b1_3',
+        branchId: 'b1',
+        level: 3,
+        title: 'ชื่อบัญชี "องค์กรทำดี โดย น.ส.ปนัดดา"',
+        subtitle: 'ช่องทางหลักในการระดมทุน',
+        color: '#3b82f6',
+        status: 'confirmed',
+        timestamp: '2565 – 2569',
+        summary: 'ผู้บริจาคจำนวนมากโอนเงินเข้าบัญชีนี้โดยเข้าใจว่าเป็นบัญชีนิติบุคคลของมูลนิธิที่ตรวจสอบได้อย่างเป็นระบบ',
+        facts: ['เป็นหนึ่งใน 3 บัญชีหลักที่ ตร.ปอศ. นำมาตรวจสอบ'],
+        tags: ['3 บัญชีหลัก']
+      },
+
+      // ================= BRANCH 2: Spark & Audit (Amber) =================
+      {
+        id: 'b2',
+        parentId: 'root',
+        branchId: 'b2',
+        level: 1,
+        title: 'ชนวนเหตุและการตรวจสอบ',
+        subtitle: 'Spark & Audit',
+        color: '#f59e0b',
+        status: 'confirmed',
+        timestamp: 'ปลาย ต.ค. 2569',
+        summary: 'แรงกดดันเริ่มจากเพจตรวจสอบภาคประชาชน ก่อนที่กรมการปกครองจะพบปัญหาการไม่ส่งงบการเงิน และมูลนิธิฯ มีมติให้บุ๋ม ปนัดดา พักงานประธานชั่วคราว',
+        facts: [
+          'เพจออยศรีและผองเผือกตั้งคำถามปลาย ต.ค. 2569',
+          'พักงานประธานมูลนิธิชั่วคราว 29 ต.ค. 2569',
+          'ไม่ส่งงบการเงินประจำปี 2567 และ 2568'
+        ],
+        tags: ['ออยศรี', '29 ต.ค. 2569', 'งบการเงิน']
+      },
+      {
+        id: 'b2_1',
+        parentId: 'b2',
+        branchId: 'b2',
+        level: 2,
+        title: 'ออยศรีและผองเผือก',
+        subtitle: 'ผู้จุดชนวนตรวจสอบและร้องเรียน',
+        color: '#f59e0b',
+        status: 'confirmed',
+        timestamp: 'ปลาย ต.ค. 2569',
+        summary: 'เพจ "ออยศรีและผองเผือก" ตั้งคำถามเรื่องการใช้บัญชีบุคคลรับบริจาคและยอดโอนเงินโครงการก่อสร้างคลอง 8 ก่อนยื่นเรื่องให้ตำรวจสอบสวนกลางตรวจสอบเส้นทางเงิน',
+        facts: ['เปิดประเด็นบัญชีบุคคลและการโอนเงินก่อสร้างคลอง 8', 'ร้องเรียนต่อตำรวจสอบสวนกลาง (CIB)'],
+        tags: ['ออยศรีและผองเผือก', 'CIB']
+      },
+      {
+        id: 'b2_2',
+        parentId: 'b2',
+        branchId: 'b2',
+        level: 2,
+        title: 'หยุดรับบริจาค & พักงานประธาน',
+        subtitle: 'มติมูลนิธิฯ 29 ต.ค. 2569',
+        color: '#f59e0b',
+        status: 'confirmed',
+        timestamp: '29 ต.ค. 2569',
+        summary: 'มูลนิธิองค์กรทำดีประกาศหยุดรับบริจาคและมีมติให้ บุ๋ม ปนัดดา พักงานประธานชั่วคราวเพื่อเปิดทางให้ตรวจสอบความโปร่งใส',
+        facts: ['วันที่ประกาศ: 29 ต.ค. 2569', 'กรรมการมูลนิธิหลายคนยืนยันไม่เคยเห็นเส้นทางการเงิน'],
+        tags: ['พักงานประธาน', 'หยุดรับบริจาค']
+      },
+      {
+        id: 'b2_3',
+        parentId: 'b2',
+        branchId: 'b2',
+        level: 2,
+        title: 'ไม่ส่งงบการเงินปี 2567-2568',
+        subtitle: 'กรมการปกครองพบความผิดปกติ',
+        color: '#f59e0b',
+        status: 'confirmed',
+        timestamp: 'ต.ค. – พ.ย. 2569',
+        summary: 'กรมการปกครองตรวจสอบพบว่ามูลนิธิฯ ไม่ได้ยื่นส่งงบการเงินประจำปี 2567 และ 2568 ตามกฎหมาย จึงเข้าแจ้งความควบคู่กับ พ.ร.บ.ควบคุมการเรี่ยไร พ.ศ. 2487',
+        facts: ['ไม่ส่งงบปี 2567-2568', 'เข้าข่ายผิด พ.ร.บ.ควบคุมการเรี่ยไร พ.ศ. 2487'],
+        tags: ['ไม่ส่งงบปี 67-68', 'กรมการปกครอง', 'พ.ร.บ.เรี่ยไร']
+      },
+
+      // ================= BRANCH 3: 815M Money Trail (Red/Rose) =================
+      {
+        id: 'b3',
+        parentId: 'root',
+        branchId: 'b3',
+        level: 1,
+        title: 'เส้นทางเงิน 815 ล้านบาท',
+        subtitle: '815M Money Trail',
+        color: '#f43f5e',
+        status: 'investigation',
+        timestamp: 'พ.ย. 2569',
+        summary: 'ตร.ปอศ. ตรวจสอบเส้นทางเงินจาก 3 บัญชีหลัก พบยอดโอนเข้ากว่า 3.2 ล้านครั้ง รวมกว่า 815 ล้านบาท และพบข้อสงสัยการโยกเงินไปใช้ส่วนตัวและทรัพย์สินจำนวนมหาศาล',
+        facts: [
+          'ยอดโอนเข้ากว่า 3.2 ล้านครั้ง รวมกว่า 815 ล้านบาท',
+          'ข้อสงสัยโยกเงินใช้ส่วนตัว 527 ล้านบาท',
+          'ทรัพย์สินบ้าน-ที่ดิน 167 ล้านบาท'
+        ],
+        tags: ['815 ล้าน', '3.2 ล้านครั้ง', '527 ล้าน']
+      },
+      {
+        id: 'b3_1',
+        parentId: 'b3',
+        branchId: 'b3',
+        level: 2,
+        title: 'เงินเข้า 3 บัญชีหลัก > 815 ล้าน',
+        subtitle: 'รายการโอนเข้ากว่า 3.2 ล้านครั้ง',
+        color: '#f43f5e',
+        status: 'investigation',
+        timestamp: 'พ.ย. 2569',
+        summary: 'ปริมาณธุรกรรมมหาศาลสะท้อนถึงพลังศรัทธาของผู้บริจาครายย่อยทั่วประเทศที่โอนเข้ามาต่อเนื่องนับล้านครั้ง',
+        facts: ['ตรวจสอบจาก 3 บัญชีหลัก', 'จำนวนธุรกรรม > 3.2 ล้านครั้ง'],
+        tags: ['3 บัญชีหลัก', '3.2 ล้านครั้ง']
+      },
+      {
+        id: 'b3_2',
+        parentId: 'b3',
+        branchId: 'b3',
+        level: 2,
+        title: 'โยกเงินใช้ส่วนตัว 527 ล้านบาท',
+        subtitle: 'ข้อสงสัยสำคัญในสำนวน ตร.ปอศ.',
+        color: '#f43f5e',
+        status: 'investigation',
+        timestamp: 'พ.ย. 2569',
+        summary: 'เจ้าหน้าที่ตำรวจพบข้อสงสัยว่ามีการโยกย้ายเงินออกจากบัญชีรับบริจาคไปใช้จ่ายส่วนตัวและธุรกรรมที่ไม่ตรงกับวัตถุประสงค์มูลนิธิรวมประมาณ 527 ล้านบาท',
+        facts: ['อยู่ระหว่างพิสูจน์เส้นทางเงินทุกยอดในชั้นสอบสวน'],
+        tags: ['527 ล้านบาท', 'ใช้ส่วนตัว']
+      },
+      {
+        id: 'b3_3',
+        parentId: 'b3',
+        branchId: 'b3',
+        level: 2,
+        title: 'ทรัพย์สินบ้าน-ที่ดิน 167 ล้านบาท',
+        subtitle: 'เป้าหมายตรวจสอบและอายัดทรัพย์',
+        color: '#f43f5e',
+        status: 'investigation',
+        timestamp: 'พ.ย. 2569',
+        summary: 'ตรวจพบทรัพย์สินประเภทบ้านและที่ดินมูลค่ารวมประมาณ 167 ล้านบาท ซึ่งอยู่ในข่ายถูกตรวจสอบที่มาและอายัดไว้เพื่อดำเนินการตามกฎหมายฟอกเงิน',
+        facts: ['บ้าน-ที่ดินมูลค่ารวม ~167 ล้านบาท', 'ประสาน ปปง. ตรวจสอบทรัพย์สินต่อเนื่อง'],
+        tags: ['167 ล้านบาท', 'บ้านและที่ดิน']
+      },
+      {
+        id: 'b3_3_a',
+        parentId: 'b3_3',
+        branchId: 'b3',
+        level: 3,
+        title: 'อายัดบัญชี 18 บัญชี',
+        subtitle: 'สกัดกั้นการโยกย้ายเงินเพิ่มเติม',
+        color: '#f43f5e',
+        status: 'confirmed',
+        timestamp: 'พ.ย. 2569',
+        summary: 'เจ้าหน้าที่ดำเนินการอายัดบัญชีที่เกี่ยวข้องรวม 18 บัญชีเพื่อรวบรวมทรัพย์สินและตรวจสอบปลายทางเงินทั้งหมด',
+        facts: ['รวมทั้งสิ้น 18 บัญชีที่ถูกอายัด'],
+        tags: ['อายัด 18 บัญชี']
+      },
+
+      // ================= BRANCH 4: Khlong 8 Project (Orange) =================
+      {
+        id: 'b4',
+        parentId: 'root',
+        branchId: 'b4',
+        level: 1,
+        title: 'โครงการคลอง 8',
+        subtitle: 'Khlong 8 Project',
+        color: '#f97316',
+        status: 'allegation',
+        timestamp: 'ต.ค. – พ.ย. 2569',
+        summary: 'โครงการก่อสร้างที่คลอง 8 จ.ปทุมธานี กลายเป็นหนึ่งในจุดแตกหักสำคัญ ทั้งเรื่องขนาดอาคารผิดใบอนุญาต การโอนเงินผ่านผู้รับเหมา และการซัดทอดระหว่างบุ๋มกับก๊อต อธิป',
+        facts: [
+          'เกี่ยวข้องกับ ก๊อต อธิป, ช่างเอ็ม และ ช่างเอ๋',
+          'สัญญาก่อสร้างถูกตั้งข้อสังเกตเรื่องใบอนุญาตและวงเงิน'
+        ],
+        tags: ['คลอง 8', 'ก๊อต อธิป', 'ช่างเอ็ม', 'ช่างเอ๋']
+      },
+      {
+        id: 'b4_1',
+        parentId: 'b4',
+        branchId: 'b4',
+        level: 2,
+        title: 'สัญญาก่อสร้าง & ใบอนุญาตผิดปกติ',
+        subtitle: 'ประเด็นที่ช่างเอ็มและสื่อตรวจสอบ',
+        color: '#f97316',
+        status: 'investigation',
+        timestamp: 'ต.ค. – พ.ย. 2569',
+        summary: 'พบความไม่สอดคล้องระหว่างขนาดอาคารจริงที่ก่อสร้างกับใบอนุญาตเดิม รวมถึงเส้นทางการโอนเงินก่อสร้างผ่านบุคคลและนิติบุคคลของผู้รับเหมา',
+        facts: ['ช่างเอ็มและช่างเอ๋ถูกออกหมายเรียกเข้าให้ปากคำในคดี'],
+        tags: ['ใบอนุญาต', 'ช่างเอ็ม', 'ช่างเอ๋']
+      },
+      {
+        id: 'b4_2',
+        parentId: 'b4',
+        branchId: 'b4',
+        level: 2,
+        title: 'ก๊อต อธิป & การซัดทอด',
+        subtitle: 'ข้ออ้างถูกหลอกโอนเงิน',
+        color: '#f97316',
+        status: 'allegation',
+        timestamp: 'ต.ค. – พ.ย. 2569',
+        summary: 'มีการอ้างว่าถูกคนใกล้ชิดและผู้รับเหมาหลอกให้โอนเงินก่อสร้างคลอง 8 แต่ในทางคดีพนักงานสอบสวนยังคงตรวจสอบความเชื่อมโยงของผู้เกี่ยวข้องทั้งสองฝ่าย',
+        facts: ['ก๊อต อธิป ตกเป็นผู้ต้องหาในหมายจับข้อหาร่วมกันฟอกเงิน'],
+        tags: ['ก๊อต อธิป', 'ซัดทอด']
+      },
+
+      // ================= BRANCH 5: Legal & Arrests Nov 2026 (Purple) =================
+      {
+        id: 'b5',
+        parentId: 'root',
+        branchId: 'b5',
+        level: 1,
+        title: 'สถานะทางกฎหมายและหมายจับ',
+        subtitle: 'Legal & Arrests (พ.ย. 2569)',
+        color: '#a855f7',
+        status: 'confirmed',
+        timestamp: '5 พ.ย. 2569 เป็นต้นมา',
+        summary: 'ศาลอาญาอนุมัติหมายจับ บุ๋ม ปนัดดา และ ก๊อต อธิป พร้อมคุมตัวฝากขัง ขณะที่ ปปง. เตรียมเฉลี่ยทรัพย์คืนผู้บริจาค และตำรวจออกหมายเรียกผู้เกี่ยวข้องหลายระลอก',
+        facts: [
+          'หมายจับศาลอาญา 5 พ.ย. 2569',
+          'ปปง. เปิดยื่นคำร้องเฉลี่ยทรัพย์คืนภายใน 90 วันหลังประกาศ',
+          'กรมการปกครองแจ้งความ พ.ร.บ.ควบคุมการเรี่ยไร พ.ศ. 2487'
+        ],
+        tags: ['หมายจับ 5 พ.ย. 69', 'ปปง.', 'ฝากขัง']
+      },
+      {
+        id: 'b5_1',
+        parentId: 'b5',
+        branchId: 'b5',
+        level: 2,
+        title: 'หมายจับศาลอาญา (5 พ.ย. 2569)',
+        subtitle: '3 ข้อหาหนักบุ๋ม • ฟอกเงินก๊อต',
+        color: '#a855f7',
+        status: 'confirmed',
+        timestamp: '5 พ.ย. 2569',
+        summary: 'ศาลอาญาอนุมัติหมายจับ บุ๋ม ปนัดดา ใน 3 ข้อหาหนัก และออกหมายจับ ก๊อต อธิป ในข้อหาร่วมกันฟอกเงิน ก่อนเจ้าหน้าที่คุมตัวฝากขัง',
+        facts: [
+          'บุ๋ม ปนัดดา: ฉ้อโกงประชาชน, ร่วมกันฟอกเงิน, พ.ร.บ.คอมฯ',
+          'ก๊อต อธิป: ร่วมกันฟอกเงิน',
+          'ทั้งคู่ถูกคุมตัวฝากขังและอายัดบัญชี 18 บัญชี'
+        ],
+        tags: ['ฉ้อโกงประชาชน', 'ฟอกเงิน', 'พ.ร.บ.คอมฯ']
+      },
+      {
+        id: 'b5_2',
+        parentId: 'b5',
+        branchId: 'b5',
+        level: 2,
+        title: 'ปปง. เตรียมเฉลี่ยทรัพย์คืนผู้บริจาค',
+        subtitle: 'ยื่นคำร้องภายใน 90 วันหลังประกาศ',
+        color: '#a855f7',
+        status: 'confirmed',
+        timestamp: 'พ.ย. 2569',
+        summary: 'สำนักงาน ปปง. เตรียมกระบวนการนำทรัพย์สินที่ยึดอายัดมาเฉลี่ยคืนให้แก่ผู้บริจาคที่ได้รับความเสียหาย โดยให้ยื่นคำร้องคุ้มครองสิทธิภายใน 90 วันหลังประกาศ',
+        facts: ['กรอบเวลายื่นคำร้อง: 90 วันหลังประกาศอย่างเป็นทางการ'],
+        tags: ['ปปง. เฉลี่ยคืน', '90 วัน']
+      },
+      {
+        id: 'b5_3',
+        parentId: 'b5',
+        branchId: 'b5',
+        level: 2,
+        title: 'หน่วยงานรัฐ & ผู้เสียหายแจ้งความเพิ่ม',
+        subtitle: 'กรมการปกครอง ดารา และผู้บริจาค',
+        color: '#a855f7',
+        status: 'confirmed',
+        timestamp: 'พ.ย. 2569',
+        summary: 'กรมการปกครองแจ้งความเอาผิดตาม พ.ร.บ.ควบคุมการเรี่ยไร พ.ศ. 2487 รวมถึงการไม่ส่งงบการเงินปี 2567-2568 ขณะที่ดาราและผู้บริจาคหลายรายทยอยเข้าแจ้งความเพิ่ม',
+        facts: ['พ.ร.บ.ควบคุมการเรี่ยไร พ.ศ. 2487', 'ดาราและผู้บริจาคเข้าให้ข้อมูลพนักงานสอบสวน'],
+        tags: ['กรมการปกครอง', 'ผู้เสียหาย']
+      },
+      {
+        id: 'b5_4',
+        parentId: 'b5',
+        branchId: 'b5',
+        level: 2,
+        title: 'หมายเรียกพยาน/ผู้เกี่ยวข้องหลายระลอก',
+        subtitle: 'เหรัญญิก มือทำบัญชี ช่าง และกรรมการ',
+        color: '#a855f7',
+        status: 'investigation',
+        timestamp: 'พ.ย. 2569',
+        summary: 'ตำรวจออกหมายเรียกผู้เกี่ยวข้องหลายระลอกเพื่อสอบสวนความเชื่อมโยงทางบัญชี การอนุมัติเงิน และการเบิกจ่ายโครงการต่างๆ',
+        facts: ['เหรัญญิก (องุ่น)', 'มือทำบัญชี (รัชนก)', 'ช่างเอ็ม, ช่างเอ๋ และกรรมการมูลนิธิ'],
+        tags: ['องุ่น', 'รัชนก', 'ช่างเอ็ม', 'ช่างเอ๋']
+      },
+
+      // ================= BRANCH 6: Media Theories & Impact (Teal) =================
+      {
+        id: 'b6',
+        parentId: 'root',
+        branchId: 'b6',
+        level: 1,
+        title: 'ทฤษฎีสื่อและบทเรียนสังคม',
+        subtitle: 'Media Theories & Impact',
+        color: '#14b8a6',
+        status: 'unconfirmed',
+        timestamp: 'ต.ค. – พ.ย. 2569',
+        summary: 'ท่ามกลางกระแสข่าวมีการเปิดเผยข้อสงสัยเรื่องปัญหาครอบครัว ที่ดิน และทฤษฎีหลบหนีไปประเทศลาว ซึ่งยังไม่มีหลักฐานยืนยัน สะท้อนบทเรียนใหญ่ด้านธรรมาภิบาลและศรัทธาสังคม',
+        facts: [
+          'แยกข่าวลือ/ทฤษฎีออกจากข้อเท็จจริงในสำนวนคดี',
+          'บทเรียนสำคัญ: ธรรมาภิบาลมูลนิธิและความศรัทธาผู้บริจาค'
+        ],
+        tags: ['ทฤษฎีสื่อ', 'ธรรมาภิบาล', 'บทเรียนสังคม']
+      },
+      {
+        id: 'b6_1',
+        parentId: 'b6',
+        branchId: 'b6',
+        level: 2,
+        title: 'ข่าวลือปัญหาครอบครัว & หลบหนีไปลาว',
+        subtitle: 'ยังไม่มีหลักฐานยืนยัน',
+        color: '#14b8a6',
+        status: 'unconfirmed',
+        timestamp: 'พ.ย. 2569',
+        summary: 'มีการพูดถึงข้อสงสัยเรื่องปัญหาครอบครัว ปัญหาที่ดิน และทฤษฎีแผนหลบหนีไปประเทศลาวในโลกออนไลน์ ซึ่งปัจจุบันยังคงเป็นข่าวลือ/ทฤษฎีที่ยังไม่มีหลักฐานทางการยืนยัน',
+        facts: ['สถานะ: ข่าวลือ / ทฤษฎี — ต้องรอข้อเท็จจริงจากเจ้าหน้าที่'],
+        tags: ['ลาว', 'ปัญหาครอบครัว', 'ข่าวลือ']
+      },
+      {
+        id: 'b6_2',
+        parentId: 'b6',
+        branchId: 'b6',
+        level: 2,
+        title: 'ธรรมาภิบาลมูลนิธิ & ความโปร่งใส',
+        subtitle: 'บทเรียนระบบการตรวจสอบองค์กรการกุศล',
+        color: '#14b8a6',
+        status: 'confirmed',
+        timestamp: 'บทสรุปเชิงระบบ',
+        summary: 'กรณีนี้ชี้ให้เห็นว่ามูลนิธิทุกแห่งต้องแยกบัญชีนิติบุคคลออกจากบัญชีส่วนตัว ส่งงบการเงินตรงเวลา และมีคณะกรรมการคานอำนาจจริง',
+        facts: ['ความโปร่งใสคือเกราะป้องกันที่ดีที่สุดของงานสาธารณกุศล'],
+        tags: ['ธรรมาภิบาลมูลนิธิ', 'ความโปร่งใส']
+      },
+      {
+        id: 'b6_3',
+        parentId: 'b6',
+        branchId: 'b6',
+        level: 2,
+        title: 'ความศรัทธาผู้บริจาค',
+        subtitle: 'ความเสียหายที่มากกว่าตัวเลขเงิน',
+        color: '#14b8a6',
+        status: 'confirmed',
+        timestamp: 'บทสรุปทางสังคม',
+        summary: 'ความสูญเสียที่แท้จริงคือความศรัทธาของประชาชนที่เคยโอนเงินด้วยความหวังว่าจะช่วยผู้เดือดร้อน การคืนความเชื่อมั่นต้องเริ่มจากความยุติธรรมและการเฉลี่ยคืนทรัพย์อย่างโปร่งใส',
+        facts: ['เงินบริจาคคือความไว้วางใจของสังคม'],
+        tags: ['ความศรัทธาผู้บริจาค', 'วิกฤตความเชื่อใจ']
+      }
+    ];
+
+    /**
+     * Exact requested Cross-Branch Relationship Links
+     */
+    const CROSS_LINKS = [
+      { from: 'b2_1', to: 'b3', label: 'ออยศรีและผองเผือก → เส้นทางเงิน 815 ล้าน', color: '#fbbf24' },
+      { from: 'b4_2', to: 'b6_1', label: 'ก๊อต อธิป → คลอง 8 & ข่าวลือลาว', color: '#fb923c' },
+      { from: 'b5_2', to: 'b6_3', label: 'ปปง. เฉลี่ยคืน → ความศรัทธาผู้บริจาค', color: '#34d399' },
+      { from: 'b2_3', to: 'b6_2', label: 'ไม่ส่งงบปี 67-68 → ธรรมาภิบาลมูลนิธิ', color: '#38bdf8' }
+    ];
+
+    // Quick lookup maps
+    const nodeMap = new Map();
+    const childrenMap = new Map();
+    RAW_NODES.forEach(n => {
+      nodeMap.set(n.id, n);
+      childrenMap.set(n.id, []);
+    });
+    RAW_NODES.forEach(n => {
+      if (n.parentId && childrenMap.has(n.parentId)) {
+        childrenMap.get(n.parentId).push(n.id);
+      }
+    });
+
+    // App State
+    const state = {
+      expanded: new Set(['root', 'b1', 'b2', 'b3', 'b4', 'b5', 'b6']), // Primary & secondary visible by default; leaves 1 click away
+      selectedId: 'root',
+      activeBranchFilter: 'all',
+      activeVerifyFilter: 'all',
+      showCrossLinks: true,
+      searchQuery: '',
+      panX: 0,
+      panY: 0,
+      scale: 0.72
+    };
+
+    const positions = new Map();
+
+    // DOM refs
+    const viewport = document.getElementById('viewport');
+    const world = document.getElementById('world');
+    const edgesGroup = document.getElementById('edgesGroup');
+    const crossLinksGroup = document.getElementById('crossLinksGroup');
+    const nodesLayer = document.getElementById('nodesLayer');
+    const zoomLabel = document.getElementById('zoomLabel');
+    const filterBar = document.getElementById('filterBar');
+    const verifyFilterBar = document.getElementById('verifyFilterBar');
+    const detailPanel = document.getElementById('detailPanel');
+    const panelDot = document.getElementById('panelDot');
+    const panelCategory = document.getElementById('panelCategory');
+    const panelBody = document.getElementById('panelBody');
+    const searchInput = document.getElementById('searchInput');
+    const clearSearchBtn = document.getElementById('clearSearchBtn');
+    const searchToast = document.getElementById('searchToast');
+    const newsSummaryModal = document.getElementById('newsSummaryModal');
+
+    function isVisible(nodeId) {
+      let cur = nodeMap.get(nodeId);
+      while (cur && cur.parentId) {
+        if (!state.expanded.has(cur.parentId)) return false;
+        cur = nodeMap.get(cur.parentId);
+      }
+      return true;
+    }
+
+    function computeLayout() {
+      positions.clear();
+      positions.set('root', { x: 0, y: 0 });
+
+      const rightBranches = ['b1', 'b2', 'b3'];
+      const leftBranches = ['b4', 'b5', 'b6'];
+
+      function layoutSide(branchIds, sideSign) {
+        const ySpacingPrimary = 335;
+        const startY = -((branchIds.length - 1) * ySpacingPrimary) / 2;
+
+        branchIds.forEach((bId, idx) => {
+          const pX = sideSign * 315;
+          const pY = startY + idx * ySpacingPrimary;
+          positions.set(bId, { x: pX, y: pY });
+
+          const secIds = childrenMap.get(bId) || [];
+          const secSpacing = 96;
+          const blockHeights = secIds.map(sId => {
+            const leaves = childrenMap.get(sId) || [];
+            if (state.expanded.has(sId) && leaves.length > 0) {
+              return Math.max(secSpacing, leaves.length * 64 + 18);
+            }
+            return secSpacing;
+          });
+          const grandH = blockHeights.reduce((a, b) => a + b, 0);
+          let cursorY = pY - grandH / 2;
+
+          secIds.forEach((sId, sIdx) => {
+            const bh = blockHeights[sIdx];
+            const sX = sideSign * 665;
+            const sY = cursorY + bh / 2;
+            positions.set(sId, { x: sX, y: sY });
+
+            const leafIds = childrenMap.get(sId) || [];
+            if (leafIds.length > 0) {
+              const leafSpacing = 60;
+              const leafTotalH = (leafIds.length - 1) * leafSpacing;
+              leafIds.forEach((lId, lIdx) => {
+                positions.set(lId, {
+                  x: sideSign * 995,
+                  y: sY - leafTotalH / 2 + lIdx * leafSpacing
+                });
+              });
+            }
+            cursorY += bh;
+          });
+        });
+      }
+
+      layoutSide(rightBranches, 1);
+      layoutSide(leftBranches, -1);
+    }
+
+    function renderFilters() {
+      // Branch Filter Chips
+      const allBtn = `
+        <button data-branch="all" class="branch-chip px-2.5 py-1 rounded-full text-[11px] font-medium border transition shrink-0 ${
+          state.activeBranchFilter === 'all'
+            ? 'bg-slate-100 text-slate-900 border-white'
+            : 'bg-slate-900/70 text-slate-300 border-slate-700 hover:border-slate-500'
+        }">ทุกสาขา (6)</button>
+      `;
+
+      const chips = BRANCH_META.map(b => {
+        const active = state.activeBranchFilter === b.id;
+        return `
+          <button data-branch="${b.id}" class="branch-chip flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-medium border transition shrink-0"
+            style="
+              background:${active ? b.color + '28' : 'rgba(15,23,42,0.75)'};
+              border-color:${active ? b.color : 'rgba(51,65,85,0.85)'};
+              color:${active ? '#f8fafc' : '#cbd5e1'};
+            ">
+            <span class="w-2 h-2 rounded-full" style="background:${b.color}"></span>
+            <span>${b.label}</span>
+          </button>
+        `;
+      }).join('');
+
+      filterBar.innerHTML = allBtn + chips;
+
+      filterBar.querySelectorAll('.branch-chip').forEach(btn => {
+        btn.addEventListener('click', () => {
+          state.activeBranchFilter = btn.dataset.branch;
+          renderFilters();
+          renderMap();
+          if (state.activeBranchFilter !== 'all') {
+            focusNode(state.activeBranchFilter);
+          } else {
+            resetView();
+          }
+        });
+      });
+
+      // Verification-Level Filter Chips
+      const vAllActive = state.activeVerifyFilter === 'all';
+      const vAllBtn = `
+        <button data-verify="all" class="verify-chip px-2 py-0.5 rounded-full text-[10px] font-medium border transition shrink-0 ${
+          vAllActive
+            ? 'bg-slate-200 text-slate-900 border-white'
+            : 'bg-slate-900/70 text-slate-400 border-slate-700 hover:border-slate-500'
+        }">ทุกระดับ</button>
+      `;
+
+      const vChips = Object.entries(STATUS_LABELS).map(([key, info]) => {
+        const active = state.activeVerifyFilter === key;
+        return `
+          <button data-verify="${key}" class="verify-chip flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-medium border transition shrink-0 ${
+            active ? info.cls + ' ring-1 ring-white/40' : 'bg-slate-900/70 text-slate-300 border-slate-700/80 hover:border-slate-500'
+          }">
+            <span class="w-1.5 h-1.5 rounded-full" style="background:${info.dot}"></span>
+            <span>${info.text}</span>
+          </button>
+        `;
+      }).join('');
+
+      verifyFilterBar.innerHTML = vAllBtn + vChips;
+
+      verifyFilterBar.querySelectorAll('.verify-chip').forEach(btn => {
+        btn.addEventListener('click', () => {
+          state.activeVerifyFilter = btn.dataset.verify;
+          renderFilters();
+          renderMap();
+        });
+      });
+    }
+
+    function isNodeDimmed(node) {
+      if (node.id === 'root') return false;
+      const branchMismatch = state.activeBranchFilter !== 'all' && node.branchId !== state.activeBranchFilter;
+      const verifyMismatch = state.activeVerifyFilter !== 'all' && node.status !== state.activeVerifyFilter;
+      return branchMismatch || verifyMismatch;
+    }
+
+    function renderMap() {
+      computeLayout();
+      edgesGroup.innerHTML = '';
+      crossLinksGroup.innerHTML = '';
+      nodesLayer.innerHTML = '';
+
+      const q = state.searchQuery.trim().toLowerCase();
+      let matchCount = 0;
+
+      // 1. Tree edges
+      RAW_NODES.forEach(node => {
+        if (!node.parentId || !isVisible(node.id)) return;
+        const from = positions.get(node.parentId);
+        const to = positions.get(node.id);
+        if (!from || !to) return;
+
+        const dx = (to.x - from.x) * 0.5;
+        const d = `M ${from.x} ${from.y} C ${from.x + dx} ${from.y}, ${to.x - dx} ${to.y}, ${to.x} ${to.y}`;
+        const dimmed = isNodeDimmed(node);
+
+        const path = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+        path.setAttribute('d', d);
+        path.setAttribute('class', 'edge-path');
+        path.setAttribute('stroke', node.color);
+        path.setAttribute('stroke-width', node.level === 1 ? '3' : node.level === 2 ? '2' : '1.5');
+        path.setAttribute('opacity', dimmed ? '0.08' : node.level === 1 ? '0.82' : '0.62');
+        edgesGroup.appendChild(path);
+      });
+
+      // 2. Cross-branch links
+      if (state.showCrossLinks) {
+        CROSS_LINKS.forEach(link => {
+          if (!isVisible(link.from) || !isVisible(link.to)) return;
+          const from = positions.get(link.from);
+          const to = positions.get(link.to);
+          if (!from || !to) return;
+
+          const midX = (from.x + to.x) / 2;
+          const midY = (from.y + to.y) / 2 - 95;
+          const d = `M ${from.x} ${from.y} Q ${midX} ${midY} ${to.x} ${to.y}`;
+
+          const path = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+          path.setAttribute('d', d);
+          path.setAttribute('class', 'cross-link-path');
+          path.setAttribute('stroke', link.color);
+          path.setAttribute('stroke-width', '1.9');
+          path.setAttribute('opacity', '0.75');
+          path.setAttribute('marker-end', 'url(#arrowCross)');
+          crossLinksGroup.appendChild(path);
+
+          const text = document.createElementNS('http://www.w3.org/2000/svg', 'text');
+          text.setAttribute('x', midX);
+          text.setAttribute('y', midY + 46);
+          text.setAttribute('text-anchor', 'middle');
+          text.setAttribute('fill', link.color);
+          text.setAttribute('font-size', '10.5');
+          text.setAttribute('font-weight', '600');
+          text.setAttribute('paint-order', 'stroke');
+          text.setAttribute('stroke', '#090d16');
+          text.setAttribute('stroke-width', '4.5');
+          text.textContent = link.label;
+          crossLinksGroup.appendChild(text);
+        });
+      }
+
+      // 3. Nodes
+      RAW_NODES.forEach(node => {
+        if (!isVisible(node.id)) return;
+        const pos = positions.get(node.id);
+        if (!pos) return;
+
+        const el = document.createElement('div');
+        const hasChildren = (childrenMap.get(node.id) || []).length > 0;
+        const isExpanded = state.expanded.has(node.id);
+        const isSelected = state.selectedId === node.id;
+        const dimmed = isNodeDimmed(node);
+
+        const searchable = `${node.title} ${node.subtitle || ''} ${node.summary || ''} ${(node.facts || []).join(' ')} ${(node.tags || []).join(' ')}`.toLowerCase();
+        const isMatch = q.length > 0 && searchable.includes(q);
+        if (isMatch) matchCount++;
+
+        let sizeClass = '';
+        let styleStr = `left:${pos.x}px; top:${pos.y}px;`;
+
+        if (node.level === 0) {
+          sizeClass = 'w-64 p-4 rounded-2xl border-2 text-center bg-gradient-to-br from-slate-800 via-slate-900 to-slate-950 shadow-2xl';
+          styleStr += 'border-color:rgba(248,250,252,0.85); box-shadow:0 0 40px rgba(244,63,94,0.22);';
+        } else if (node.level === 1) {
+          sizeClass = 'w-56 px-3.5 py-2.5 rounded-2xl border-2 bg-slate-900/95 shadow-xl';
+          styleStr += `border-color:${node.color}; box-shadow:0 6px 24px ${node.color}28;`;
+        } else if (node.level === 2) {
+          sizeClass = 'w-56 px-3 py-2 rounded-xl border bg-slate-900/90 shadow-lg';
+          styleStr += `border-color:${node.color}80;`;
+        } else {
+          sizeClass = 'w-52 px-2.5 py-1.5 rounded-lg border bg-slate-950/90 shadow';
+          styleStr += `border-color:${node.color}55;`;
+        }
+
+        el.className = `mind-node ${sizeClass} ${isSelected ? 'selected' : ''} ${dimmed ? 'dimmed' : ''} ${isMatch ? 'search-match' : ''}`;
+        el.setAttribute('style', styleStr);
+
+        const badgeInfo = STATUS_LABELS[node.status];
+        const sideRight = pos.x >= 0;
+
+        el.innerHTML = `
+          <div class="flex items-start gap-2 ${node.level === 0 ? 'justify-center flex-col items-center text-center' : ''}">
+            ${node.level > 0 ? `<span class="w-2.5 h-2.5 rounded-full mt-1 shrink-0" style="background:${node.color}"></span>` : ''}
+            <div class="min-w-0 flex-1">
+              <div class="${node.level === 0 ? 'font-heading text-base font-bold text-white' : node.level === 1 ? 'font-heading text-sm font-bold text-slate-50' : node.level === 2 ? 'text-xs font-semibold text-slate-100' : 'text-[11px] font-medium text-slate-200'} leading-snug">
+                ${node.title}
+              </div>
+              ${node.subtitle ? `<div class="${node.level === 0 ? 'text-xs text-rose-300 mt-1 font-medium' : 'text-[11px] text-slate-400 mt-0.5'} leading-tight">${node.subtitle}</div>` : ''}
+              ${node.level >= 2 && badgeInfo ? `
+                <div class="mt-1.5 inline-flex items-center gap-1 px-1.5 py-0.5 rounded-md text-[9.5px] border ${badgeInfo.cls}">
+                  <span class="w-1 h-1 rounded-full" style="background:${badgeInfo.dot}"></span>
+                  <span>${badgeInfo.text}</span>
+                </div>
+              ` : ''}
+            </div>
+          </div>
+          ${hasChildren && node.level > 0 ? `
+            <button class="expand-badge" data-toggle="${node.id}" style="${sideRight ? 'right:-12px;' : 'left:-12px;'} top:50%; transform:translateY(-50%); border-color:${node.color};" title="${isExpanded ? 'ย่อกิ่งนี้' : 'ขยายกิ่งนี้'}">
+              ${isExpanded ? '−' : '+'}
+            </button>
+          ` : ''}
+        `;
+
+        el.addEventListener('click', (e) => {
+          const toggleBtn = e.target.closest('[data-toggle]');
+          if (toggleBtn) {
+            e.stopPropagation();
+            const id = toggleBtn.dataset.toggle;
+            if (state.expanded.has(id)) {
+              state.expanded.delete(id);
+            } else {
+              state.expanded.add(id);
+            }
+            renderMap();
+            return;
+          }
+          state.selectedId = node.id;
+          renderDetailPanel(node);
+          renderMap();
+          detailPanel.classList.remove('translate-y-full');
+        });
+
+        nodesLayer.appendChild(el);
+      });
+
+      if (q.length > 0) {
+        searchToast.classList.remove('hidden');
+        searchToast.textContent = matchCount > 0
+          ? `พบ ${matchCount} โหนดที่ตรงกับ "${state.searchQuery}"`
+          : `ไม่พบโหนดที่ตรงกับ "${state.searchQuery}"`;
+      } else {
+        searchToast.classList.add('hidden');
+      }
+    }
+
+    function renderDetailPanel(node) {
+      if (!node) return;
+      const statusInfo = STATUS_LABELS[node.status] || STATUS_LABELS.confirmed;
+      panelDot.style.background = node.color || '#f8fafc';
+      panelCategory.textContent = node.level === 0
+        ? 'ภาพรวมคดีทั้งหมด'
+        : (BRANCH_META.find(b => b.id === node.branchId)?.label || 'รายละเอียดโหนด');
+
+      const factsHtml = (node.facts || []).map(f => `
+        <li class="flex items-start gap-2 text-xs sm:text-sm text-slate-200 leading-relaxed">
+          <span class="w-1.5 h-1.5 rounded-full mt-2 shrink-0" style="background:${node.color}"></span>
+          <span>${f}</span>
+        </li>
+      `).join('');
+
+      const tagsHtml = (node.tags || []).map(t => `
+        <span class="px-2.5 py-1 rounded-lg text-[11px] bg-slate-800/90 border border-slate-700/80 text-slate-300">#${t}</span>
+      `).join('');
+
+      const childIds = childrenMap.get(node.id) || [];
+      const childLinksHtml = childIds.length > 0 ? `
+        <div class="pt-3 border-t border-slate-800/80">
+          <div class="text-xs font-semibold text-slate-400 mb-2">หัวข้อย่อยที่เกี่ยวข้อง (${childIds.length})</div>
+          <div class="flex flex-col gap-1.5">
+            ${childIds.map(cid => {
+              const cn = nodeMap.get(cid);
+              return `
+                <button data-jump="${cid}" class="jump-btn text-left px-3 py-2 rounded-xl bg-slate-900/90 hover:bg-slate-800 border border-slate-800 hover:border-slate-600 transition text-xs text-slate-200 flex items-center justify-between">
+                  <span class="truncate pr-2">${cn.title}</span>
+                  <span class="text-slate-500 shrink-0">→</span>
+                </button>
+              `;
+            }).join('')}
+          </div>
+        </div>
+      ` : '';
+
+      panelBody.innerHTML = `
+        <div class="space-y-3">
+          <div class="flex flex-wrap items-center gap-2">
+            <span class="px-2.5 py-0.5 rounded-full text-[11px] font-medium border ${statusInfo.cls}">
+              ${statusInfo.text}
+            </span>
+            <span class="px-2 py-0.5 rounded-full text-[11px] bg-slate-800/80 text-slate-400 border border-slate-700/70">
+              ⏱ ${node.timestamp || 'อัปเดตข่าว'}
+            </span>
+          </div>
+
+          <h2 class="font-heading text-lg font-bold text-white leading-snug">${node.title}</h2>
+          ${node.subtitle ? `<p class="text-xs sm:text-sm font-medium" style="color:${node.color}">${node.subtitle}</p>` : ''}
+
+          <div class="p-3.5 rounded-2xl bg-slate-900/80 border border-slate-800/90 text-xs sm:text-sm text-slate-200 leading-relaxed">
+            ${node.summary}
+          </div>
+
+          <div>
+            <div class="text-xs font-semibold text-slate-400 uppercase tracking-wider mb-2">ข้อมูล & ตัวเลขสำคัญ</div>
+            <ul class="space-y-2">${factsHtml}</ul>
+          </div>
+
+          <div class="flex flex-wrap gap-1.5 pt-2">${tagsHtml}</div>
+
+          ${childLinksHtml}
+        </div>
+      `;
+
+      panelBody.querySelectorAll('.jump-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const cid = btn.dataset.jump;
+          state.expanded.add(node.id);
+          state.selectedId = cid;
+          renderMap();
+          renderDetailPanel(nodeMap.get(cid));
+          focusNode(cid);
+        });
+      });
+    }
+
+    function applyTransform() {
+      world.style.transform = `translate(${state.panX}px, ${state.panY}px) scale(${state.scale})`;
+      zoomLabel.textContent = `${Math.round(state.scale * 100)}%`;
+    }
+
+    function resetView() {
+      const rect = viewport.getBoundingClientRect();
+      state.scale = rect.width < 640 ? 0.42 : rect.width < 1100 ? 0.56 : 0.68;
+      state.panX = rect.width / 2;
+      state.panY = rect.height / 2;
+      applyTransform();
+    }
+
+    function focusNode(nodeId) {
+      const pos = positions.get(nodeId);
+      if (!pos) return;
+      const rect = viewport.getBoundingClientRect();
+      state.scale = Math.max(state.scale, 0.72);
+      state.panX = rect.width / 2 - pos.x * state.scale;
+      state.panY = rect.height / 2 - pos.y * state.scale;
+      applyTransform();
+    }
+
+    // Pan & Zoom
+    let isDragging = false;
+    let dragStartX = 0;
+    let dragStartY = 0;
+
+    viewport.addEventListener('pointerdown', (e) => {
+      if (e.target.closest('.mind-node') || e.target.closest('button') || e.target.closest('a')) return;
+      isDragging = true;
+      dragStartX = e.clientX - state.panX;
+      dragStartY = e.clientY - state.panY;
+      viewport.classList.add('grabbing');
+      viewport.setPointerCapture(e.pointerId);
+    });
+
+    viewport.addEventListener('pointermove', (e) => {
+      if (!isDragging) return;
+      state.panX = e.clientX - dragStartX;
+      state.panY = e.clientY - dragStartY;
+      applyTransform();
+    });
+
+    viewport.addEventListener('pointerup', (e) => {
+      if (!isDragging) return;
+      isDragging = false;
+      viewport.classList.remove('grabbing');
+      viewport.releasePointerCapture(e.pointerId);
+    });
+
+    viewport.addEventListener('wheel', (e) => {
+      e.preventDefault();
+      const rect = viewport.getBoundingClientRect();
+      const mx = e.clientX - rect.left;
+      const my = e.clientY - rect.top;
+      const delta = e.deltaY < 0 ? 1.12 : 0.89;
+      const nextScale = Math.min(1.85, Math.max(0.28, state.scale * delta));
+      const ratio = nextScale / state.scale;
+      state.panX = mx - (mx - state.panX) * ratio;
+      state.panY = my - (my - state.panY) * ratio;
+      state.scale = nextScale;
+      applyTransform();
+    }, { passive: false });
+
+    // Controls
+    document.getElementById('zoomInBtn').addEventListener('click', () => {
+      state.scale = Math.min(1.85, state.scale * 1.18);
+      applyTransform();
+    });
+
+    document.getElementById('zoomOutBtn').addEventListener('click', () => {
+      state.scale = Math.max(0.28, state.scale * 0.84);
+      applyTransform();
+    });
+
+    document.getElementById('resetViewBtn').addEventListener('click', resetView);
+
+    document.getElementById('toggleCrossLinksBtn').addEventListener('click', () => {
+      state.showCrossLinks = !state.showCrossLinks;
+      document.getElementById('crossLinkState').className = `w-2 h-2 rounded-full ${state.showCrossLinks ? 'bg-amber-400' : 'bg-slate-600'}`;
+      renderMap();
+    });
+
+    document.getElementById('expandAllBtn').addEventListener('click', () => {
+      RAW_NODES.forEach(n => state.expanded.add(n.id));
+      renderMap();
+    });
+
+    document.getElementById('collapseDefaultBtn').addEventListener('click', () => {
+      state.expanded = new Set(['root', 'b1', 'b2', 'b3', 'b4', 'b5', 'b6']);
+      state.activeBranchFilter = 'all';
+      state.activeVerifyFilter = 'all';
+      renderFilters();
+      renderMap();
+      resetView();
+    });
+
+    document.getElementById('closePanelBtn').addEventListener('click', () => {
+      detailPanel.classList.add('translate-y-full');
+    });
+
+    // News Summary Modal
+    document.getElementById('openNewsSummaryBtn').addEventListener('click', () => {
+      newsSummaryModal.classList.remove('hidden');
+    });
+    const closeNewsModal = () => newsSummaryModal.classList.add('hidden');
+    document.getElementById('closeNewsSummaryBtn').addEventListener('click', closeNewsModal);
+    document.getElementById('closeNewsSummaryFooterBtn').addEventListener('click', closeNewsModal);
+    newsSummaryModal.addEventListener('click', (e) => {
+      if (e.target === newsSummaryModal) closeNewsModal();
+    });
+
+    // Search
+    searchInput.addEventListener('input', (e) => {
+      state.searchQuery = e.target.value;
+      clearSearchBtn.classList.toggle('hidden', !state.searchQuery);
+      if (state.searchQuery.trim().length > 0) {
+        RAW_NODES.forEach(n => state.expanded.add(n.id));
+      }
+      renderMap();
+    });
+
+    clearSearchBtn.addEventListener('click', () => {
+      searchInput.value = '';
+      state.searchQuery = '';
+      clearSearchBtn.classList.add('hidden');
+      renderMap();
+    });
+
+    window.addEventListener('resize', applyTransform);
+
+    renderFilters();
+    renderMap();
+    renderDetailPanel(nodeMap.get('root'));
+    resetView();
+  </script>
+</body>
+</html>
